@@ -1,0 +1,28 @@
+{
+  "name": "warehouse-orders",
+  "version": "1.0.0",
+  "description": "Gestión de pedidos de almacén con SAP CAP",
+  "dependencies": {
+    "@cap-js/hana": "2.5.1",
+    "@sap/cds": "9.6.1",
+    "@sap/xssec": "4.12.1",
+    "express": "4.22.1"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "2.1.2",
+    "@sap/cds-dk": "9.6.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "auth": "dummy",
+      "[production]": {
+        "db": "hana"
+      }
+    }
+  }
+}

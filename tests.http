@@ -1,0 +1,47 @@
+### Pruebas manuales (extensión REST Client de VS Code / Business Application Studio)
+@base = http://localhost:4004/warehouse
+
+### Lista de pedidos con los campos calculados
+GET {{base}}/Orders?$select=customer,priority,status,itemCount,totalAmount,shippingCost
+
+### Un pedido con sus posiciones (mismos totales que sin $expand)
+GET {{base}}/Orders(a1b2c3d4-0002-4000-8000-000000000002)?$expand=items
+
+### Crear un pedido con posiciones (creación profunda)
+POST {{base}}/Orders
+Content-Type: application/json
+
+{
+  "customer": "Delta Supplies",
+  "priority": "E",
+  "items": [
+    { "product": "Packing tape", "quantity": 4, "unitPrice": 2.50 }
+  ]
+}
+
+### Validación: cantidad 0 -> 400
+POST {{base}}/Orders
+Content-Type: application/json
+
+{
+  "customer": "Bad Order",
+  "items": [ { "product": "Tape", "quantity": 0, "unitPrice": 2 } ]
+}
+
+### Confirmar un pedido
+POST {{base}}/Orders(a1b2c3d4-0001-4000-8000-000000000001)/WarehouseService.confirm
+Content-Type: application/json
+
+{}
+
+### Confirmarlo otra vez -> 409
+POST {{base}}/Orders(a1b2c3d4-0001-4000-8000-000000000001)/WarehouseService.confirm
+Content-Type: application/json
+
+{}
+
+### Modificar un pedido confirmado -> 409
+PATCH {{base}}/Orders(a1b2c3d4-0001-4000-8000-000000000001)
+Content-Type: application/json
+
+{ "customer": "Changed" }
